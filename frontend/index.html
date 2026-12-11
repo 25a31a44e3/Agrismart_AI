@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriSmart AI | Intelligent Farming Assistant</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-icon">🌱</div><div><b>AgriSmart AI</b><small>INTELLIGENT FARMING</small></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+  <button data-page="crops"><span class="ico">🌾</span>Crop Advisor</button>
+  <button data-page="disease"><span class="ico">🔬</span>Disease Scan</button>
+  <button data-page="weather"><span class="ico">☀️</span>Weather</button>
+  <button data-page="fertilizer"><span class="ico">🧪</span>Soil & Fertilizer</button>
+  <button data-page="market"><span class="ico">🛒</span>Marketplace</button>
+  <button data-page="assistant"><span class="ico">🎙️</span>Voice Assistant</button>
+ </nav>
+ <div class="side-bottom">Growing a smarter, more sustainable tomorrow.<br>Prototype v1.0 · Demo data</div>
+</aside>
+<main class="main">
+ <div class="topbar"><div class="crumb">AgriSmart AI <span class="muted">/</span> <span id="crumb">Dashboard</span></div><div class="top-actions"><button class="pill" id="langBtn">తెలుగు / EN</button><div class="avatar">F</div></div></div>
+ <section class="page active" id="dashboard">
+  <div class="hero"><div><div class="eyebrow">SMARTER FARMING STARTS HERE</div><h1 id="heroTitle">Practical tools for better farming decisions.</h1><p id="heroText">Explore rule-based crop suggestions, plant image validation, clearly labelled sample weather, soil summaries and marketplace listings in one place.</p><button class="btn" onclick="showPage('crops')">Get crop recommendation →</button></div></div>
+  <div class="stats">
+   <div class="stat"><div class="stat-icon">🌱</div><div><small>Smart modules</small><strong>07</strong></div></div>
+   <div class="stat"><div class="stat-icon">🌤️</div><div><small>Sample temperature</small><strong>28°C</strong></div></div>
+   <div class="stat"><div class="stat-icon">💧</div><div><small>Sample humidity</small><strong>68%</strong></div></div>
+   <div class="stat"><div class="stat-icon">🌾</div><div><small>Crop suggestions</small><strong>Rule-based</strong></div></div>
+  </div>
+  <p class="language-note" id="dashboardBackendSummary" role="status" aria-live="polite"></p>
+  <div class="section-head"><div><h2>Explore your farming tools</h2><p>Choose a service to get started.</p></div></div>
+  <div class="grid3">
+   <div class="feature" onclick="showPage('crops')"><div class="ficon">🌾</div><div><h3>Crop recommendation</h3><p>Find crops that may suit your soil and climate inputs.</p></div></div>
+   <div class="feature" onclick="showPage('disease')"><div class="ficon">🍃</div><div><h3>Crop disease scan</h3><p>Upload a leaf photo for a guided demo assessment.</p></div></div>
+   <div class="feature" onclick="showPage('weather')"><div class="ficon">🌦️</div><div><h3>Weather updates</h3><p>Review sample weather conditions and alerts.</p></div></div>
+   <div class="feature" onclick="showPage('fertilizer')"><div class="ficon">🧪</div><div><h3>Soil & fertilizer</h3><p>Understand NPK values and get general guidance.</p></div></div>
+   <div class="feature" onclick="showPage('market')"><div class="ficon">🛍️</div><div><h3>Farmer marketplace</h3><p>Explore example produce listings and indicative prices.</p></div></div>
+   <div class="feature" onclick="showPage('assistant')"><div class="ficon">🎙️</div><div><h3>Multilingual farming assistant</h3><p>Ask agriculture questions by voice or text, with source-backed responses.</p></div></div>
+   <div class="feature" onclick="toggleLanguage()"><div class="ficon">అ</div><div><h3>Telugu support</h3><p>Switch the interface between English and Telugu.</p></div></div>
+  </div>
+  <div class="section-head"><div><h2>Today's field snapshot</h2><p>Illustrative values for the prototype — not live readings.</p></div></div>
+  <div class="weather"><div><small>Sample location · Andhra Pradesh</small><strong>28°C</strong><small>Partly cloudy · Humidity 68%</small></div><div class="sun">🌤️</div></div>
+ </section>
+
+ <section class="page" id="crops">
+  <div class="eyebrow">RULE-BASED CROP ADVISOR</div><h1 class="page-title">Find a suitable crop</h1><p class="page-desc">Enter your soil and climate measurements. The backend ranks example crop options using transparent rules; these are not trained-model predictions.</p>
+  <div class="card form-card"><h3 style="margin:0 0 5px;font-size:15px">Soil & climate details</h3><p class="muted" style="font-size:11px;margin:0 0 17px">Enter values from a recent soil test where possible.</p>
+   <div class="form-grid">
+    <div class="field"><label>Nitrogen (N) · kg/ha</label><input id="n" type="number" value="90" min="0" max="200"></div>
+    <div class="field"><label>Phosphorus (P) · kg/ha</label><input id="p" type="number" value="42" min="0" max="200"></div>
+    <div class="field"><label>Potassium (K) · kg/ha</label><input id="k" type="number" value="43" min="0" max="200"></div>
+    <div class="field"><label>Temperature · °C</label><input id="temp" type="number" value="25" min="-5" max="60"></div>
+    <div class="field"><label>Humidity · %</label><input id="humidity" type="number" value="80" min="0" max="100"></div>
+    <div class="field"><label>Soil pH</label><input id="ph" type="number" value="6.5" min="0" max="14" step=".1"></div>
+    <div class="field"><label>Rainfall · mm</label><input id="rain" type="number" value="200" min="0" max="2000"></div>
+    <div class="field"><label>Soil type</label><select id="soil"><option>Loamy</option><option>Clay</option><option>Sandy</option><option>Black soil</option><option>Red soil</option></select></div>
+   </div>
+   <div class="form-actions"><button class="btn" onclick="recommendCrop()">Analyze my farm</button><button class="btn outline" onclick="resetCrop()">Reset values</button></div>
+   <div class="result" id="cropResult"></div>
+  </div>
+ </section>
+
+ <section class="page" id="disease">
+  <div class="eyebrow">PLANT HEALTH ASSISTANT</div><h1 class="page-title">Crop disease scan</h1><p class="page-desc">The backend validates the image upload; no disease-classification model is configured, so no diagnosis is made.</p>
+  <div class="card form-card"><div class="upload"><div style="font-size:35px">🍃</div><b>Upload a crop leaf image</b><p class="muted" style="font-size:11px">Choose a JPG, PNG or WEBP image from your device.</p><input id="leafFile" type="file" accept="image/*"><img id="leafPreview" class="preview" alt="Selected leaf preview"><br><button class="btn" onclick="scanLeaf()">Run demo scan</button></div><div class="result" id="diseaseResult"></div>
+   <div class="notice"><b>Important:</b> A photo-based result can be wrong. Do not apply pesticides based only on this demo. Confirm symptoms with a qualified agricultural officer or local extension service before treatment.</div>
+  </div>
+ </section>
+
+ <section class="page" id="weather">
+  <div class="eyebrow">WEATHER & FIELD ALERTS</div><h1 class="page-title">Weather outlook</h1><p class="page-desc">Weather values come from the backend. Without a configured provider, the page displays clearly labelled sample data.</p>
+  <div class="grid3">
+   <div class="stat"><div class="stat-icon">🌡️</div><div><small>Temperature</small><strong id="weatherTemperature">28°C</strong><small id="weatherTemperatureSource">Sample reading</small></div></div>
+   <div class="stat"><div class="stat-icon">💧</div><div><small>Humidity</small><strong id="weatherHumidity">68%</strong><small id="weatherHumiditySource">Sample reading</small></div></div>
+   <div class="stat"><div class="stat-icon">🌧️</div><div><small>Rain chance</small><strong id="weatherRainChance">35%</strong><small id="weatherRainSource">Illustrative forecast</small></div></div>
+  </div>
+  <p class="language-note" id="weatherStatus" role="status" aria-live="polite"></p>
+  <div class="card" style="margin-top:16px"><h3 style="font-size:15px;margin:0 0 14px">7-day planning view</h3><div class="grid3" id="forecast"></div><div class="notice">Use a verified local forecast before irrigation, spraying or harvesting decisions.</div></div>
+ </section>
+
+ <section class="page" id="fertilizer">
+  <div class="eyebrow">SOIL HEALTH</div><h1 class="page-title">Soil & fertilizer guidance</h1><p class="page-desc">Use soil-test values to understand nutrient levels. This tool offers general educational guidance, not a precise fertilizer prescription.</p>
+  <div class="card form-card"><div class="form-grid">
+   <div class="field"><label>Nitrogen (N) · kg/ha</label><input id="fn" type="number" value="90" min="0"></div>
+   <div class="field"><label>Phosphorus (P) · kg/ha</label><input id="fp" type="number" value="42" min="0"></div>
+   <div class="field"><label>Potassium (K) · kg/ha</label><input id="fk" type="number" value="43" min="0"></div>
+   <div class="field"><label>Crop</label><select id="fcrop"><option>Rice</option><option>Maize</option><option>Groundnut</option><option>Cotton</option><option>Chilli</option><option>Other</option></select></div>
+  </div><div class="form-actions"><button class="btn" onclick="fertilizerAdvice()">Get soil guidance</button></div><div class="result" id="fertResult"></div>
+  <div class="notice">Fertilizer needs vary by crop, soil type, growth stage and local recommendations. Follow a laboratory soil-test report and advice from an agricultural extension officer.</div></div>
+ </section>
+
+ <section class="page" id="market">
+  <div class="eyebrow">FARMER CONNECT</div><h1 class="page-title">Smart marketplace</h1><p class="page-desc">Example listings showing how farmers could display produce for buyers. Prices below are illustrative demo data, not current market prices.</p>
+  <div class="grid2"><div class="card"><div class="section-head" style="margin:0 0 8px"><div><h2>Example produce listings</h2><p>Sample farmer listings</p></div><span class="badge">DEMO</span></div>
+   <div class="market-item"><div>🌾 <b>Rice · Grade A</b><small>East Godavari · 20 quintals</small></div><div class="price">₹2,300<small class="muted">/ quintal</small></div></div>
+   <div class="market-item"><div>🌶️ <b>Chilli · Dried</b><small>Guntur · 8 quintals</small></div><div class="price">₹12,000<small class="muted">/ quintal</small></div></div>
+   <div class="market-item"><div>🥜 <b>Groundnut</b><small>Anantapur · 15 quintals</small></div><div class="price">₹5,800<small class="muted">/ quintal</small></div></div>
+   <div class="market-item"><div>🌽 <b>Maize</b><small>West Godavari · 30 quintals</small></div><div class="price">₹2,100<small class="muted">/ quintal</small></div></div>
+  </div><div class="card"><h3 style="font-size:15px;margin:0 0 14px">Add a marketplace listing</h3><div class="field" style="margin-bottom:12px"><label>Produce</label><input id="produce" maxlength="100" placeholder="e.g. Tomato"></div><div class="field" style="margin-bottom:12px"><label>Category</label><select id="category"><option>Grains</option><option>Vegetables</option><option>Fruits</option><option>Pulses</option><option>Spices</option><option>Other</option></select></div><div class="field" style="margin-bottom:12px"><label>Quantity (quintals)</label><input id="quantity" type="number" min="0.01" step="any" placeholder="e.g. 10"></div><div class="field" style="margin-bottom:12px"><label>Expected price (₹ / quintal)</label><input id="mprice" type="number" min="0.01" step="any" placeholder="e.g. 1800"></div><div class="field" style="margin-bottom:12px"><label>Location</label><input id="location" maxlength="160" placeholder="Village / district"></div><div class="field" style="margin-bottom:12px"><label>Contact (phone or email)</label><input id="contact" type="text" maxlength="120" autocomplete="tel" placeholder="e.g. +91 9876543210"></div><button class="btn" onclick="addListing()">Save listing</button><p class="hint" id="listingStatus" role="status" aria-live="polite"></p><div id="newListings" aria-live="polite"></div></div></div>
+ </section>
+ <section class="page" id="assistant">
+  <div class="eyebrow">MULTILINGUAL FARMING ASSISTANT</div><h1 class="page-title">Ask a farming question</h1>
+  <p class="page-desc">Speak or type in a supported language. Answers are grounded in the configured verified knowledge base; unavailable facts are not guessed.</p>
+  <div class="assistant-layout">
+   <div class="card assistant-panel">
+    <div class="assistant-controls">
+     <div class="field assistant-language"><label for="assistantLanguage">Answer language</label><select id="assistantLanguage"><option value="auto">Detect automatically</option></select></div>
+     <p id="assistantCapability" class="language-note" role="status" aria-live="polite">Checking provider capabilities...</p>
+    </div>
+    <div id="assistantConversation" class="assistant-conversation" role="log" aria-live="polite" aria-label="Conversation history"></div>
+    <p id="assistantStatus" class="language-note" role="status" aria-live="polite"></p>
+    <div class="assistant-recorder">
+     <button id="assistantMic" class="assistant-mic" type="button" aria-label="Start voice recording">🎙️<span>Ask by voice</span></button>
+     <button id="assistantStop" class="btn outline" type="button" hidden>Stop recording</button>
+     <span id="assistantRecordingState" class="recording-state" aria-live="polite"></span>
+    </div>
+    <div class="assistant-text-entry">
+     <label class="sr-only" for="assistantQuestion">Type your farming question</label>
+     <textarea id="assistantQuestion" rows="3" maxlength="2000" placeholder="Type a farming question..."></textarea>
+     <button id="assistantSend" class="btn" type="button">Send question</button>
+    </div>
+   </div>
+   <aside class="card assistant-side">
+    <h3>Helpful details</h3>
+    <p>For more relevant guidance, include your crop, district, season, soil test, or a clear description of symptoms.</p>
+    <p class="notice">The assistant does not diagnose plant images, provide live market prices, or invent pesticide quantities. Always follow product labels and qualified local advice.</p>
+    <button id="assistantReloadHistory" class="btn outline" type="button">Reload this conversation</button>
+   </aside>
+  </div>
+ </section>
+ <footer style="text-align:center;color:#87978c;font-size:10px;padding:28px 0 5px">AgriSmart AI · Hackathon prototype · Demo data only · Not a substitute for expert agricultural advice</footer>
+</main>
+</div>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/crop-advisor.js"></script>
+<script src="js/disease-scan.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/fertilizer.js"></script>
+<script src="js/marketplace.js"></script>
+<script src="js/language.js"></script>
+<script src="js/voice-assistant.js"></script>
+</body></html>

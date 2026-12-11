@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriSmart AI | Intelligent Farming Assistant</title>
+<style>
+:root{--green:#176b45;--green2:#238653;--mint:#eaf6ee;--lime:#c8e8a5;--ink:#183329;--muted:#64766d;--bg:#f5f8f3;--line:#e1e9df;--white:#fff;--gold:#e8ae45;--shadow:0 12px 34px rgba(29,73,49,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:250px;background:#123e2d;color:#eaf5ed;padding:25px 17px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 9px 28px}.brand-icon{width:42px;height:42px;border-radius:14px;background:#d9f2c3;color:#176b45;display:grid;place-items:center;font-size:23px}.brand b{display:block;font-size:17px}.brand small{color:#b9d7c4;font-size:11px;letter-spacing:1.5px}.nav-label{font-size:10px;color:#8eb5a0;letter-spacing:1.5px;padding:12px 12px 8px}.nav button{border:0;background:transparent;color:#c7ddd0;width:100%;padding:12px;border-radius:11px;text-align:left;display:flex;align-items:center;gap:12px;margin:3px 0;font-size:13px}.nav button.active,.nav button:hover{background:#24563f;color:white}.nav .ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;border-top:1px solid #38624c;padding:17px 10px 0;color:#b9d7c4;font-size:11px;line-height:1.6}.main{margin-left:250px;width:calc(100% - 250px);padding:25px 34px 50px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.crumb{font-size:12px;color:var(--muted)}.top-actions{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:white;border-radius:30px;padding:9px 13px;color:var(--ink);font-size:12px}.avatar{width:36px;height:36px;border-radius:50%;background:#d8edcf;display:grid;place-items:center;color:var(--green);font-weight:700}.page{display:none}.page.active{display:block}.eyebrow{color:var(--green2);font-weight:700;font-size:11px;letter-spacing:1.7px;text-transform:uppercase}.hero{background:linear-gradient(115deg,#164e36,#28794c);border-radius:22px;padding:30px 32px;color:white;display:flex;justify-content:space-between;align-items:center;overflow:hidden;position:relative;box-shadow:var(--shadow)}.hero:after{content:"🌿";position:absolute;right:7%;font-size:150px;opacity:.12;transform:rotate(-20deg)}.hero h1{font-size:29px;margin:9px 0;max-width:540px;line-height:1.18}.hero p{color:#d6eadb;font-size:13px;max-width:520px;line-height:1.7}.hero .eyebrow{color:#c9e7b9}.btn{border:0;border-radius:10px;background:var(--green);color:white;padding:11px 16px;font-size:12px;font-weight:700}.btn:hover{background:#105538}.btn.light{background:#eff8e9;color:var(--green)}.btn.outline{background:white;border:1px solid var(--line);color:var(--ink)}.btn.gold{background:#f4c66f;color:#49320c}.hero .btn{background:#d7efbd;color:#164b32;margin-top:8px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:19px 0}.stat,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}.stat{display:flex;align-items:center;gap:12px}.stat-icon{width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:19px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:20px;margin-top:3px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:24px 0 13px}.section-head h2{font-size:17px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{border:1px solid var(--line);background:white;border-radius:15px;padding:17px;display:flex;gap:13px;align-items:flex-start;cursor:pointer;transition:.2s}.feature:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#b9d9c0}.feature .ficon{width:42px;height:42px;border-radius:13px;background:#edf7e9;display:grid;place-items:center;font-size:21px;flex-shrink:0}.feature h3{font-size:13px;margin:1px 0 6px}.feature p{font-size:11px;line-height:1.5;color:var(--muted);margin:0}.weather{background:#eaf5e8;border-radius:15px;padding:19px;display:flex;justify-content:space-between;align-items:center}.weather strong{font-size:29px}.weather small{display:block;color:var(--muted);font-size:11px}.weather .sun{font-size:38px}.form-card{max-width:850px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;padding:12px;border:1px solid #dce6dc;border-radius:10px;background:#fbfdfb;outline:none;color:var(--ink)}.field input:focus,.field select:focus{border-color:var(--green2);box-shadow:0 0 0 3px #e5f3e8}.hint{font-size:10px;color:var(--muted);margin-top:5px}.form-actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}.result{margin-top:18px;padding:17px;background:#eef7ed;border:1px solid #d5e9d4;border-radius:13px;display:none}.result.show{display:block}.result h3{margin:0 0 8px;font-size:15px}.result p{font-size:12px;line-height:1.6;color:#435b4c}.tag{display:inline-block;padding:5px 9px;background:#dcefd6;border-radius:20px;color:#245b38;font-size:10px;font-weight:700;margin:3px}.upload{border:2px dashed #cbdcca;background:#f8fcf7;border-radius:14px;padding:25px;text-align:center}.upload input{max-width:100%;margin:12px auto}.preview{max-width:230px;max-height:170px;object-fit:contain;border-radius:10px;display:none;margin:12px auto}.market-item{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:13px 0;gap:12px}.market-item:last-child{border:0}.market-item b{font-size:13px}.market-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.price{font-weight:800;color:var(--green);font-size:13px}.badge{font-size:10px;background:#fff2d8;color:#8c6419;border-radius:20px;padding:5px 8px}.notice{background:#fff8e8;border:1px solid #f2e3bd;border-radius:12px;padding:12px;color:#735a26;font-size:11px;line-height:1.6;margin-top:15px}.muted{color:var(--muted)}.page-title{margin:3px 0 6px;font-size:25px}.page-desc{color:var(--muted);font-size:12px;margin:0 0 22px;line-height:1.6}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:600}.language-note{font-size:11px;color:var(--muted);margin-top:10px}.mobile-head{display:none}
+@media(max-width:900px){.sidebar{width:210px}.main{margin-left:210px;width:calc(100% - 210px);padding:20px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.sidebar{width:100%;height:auto;inset:auto 0 0 0;padding:8px 7px;display:block}.brand,.nav-label,.side-bottom{display:none}.nav{display:flex;justify-content:space-around}.nav button{width:auto;margin:0;padding:9px 8px;display:flex;flex-direction:column;gap:3px;font-size:9px}.nav button .ico{font-size:17px}.main{margin:0;width:100%;padding:16px 14px 95px}.topbar{margin-bottom:16px}.hero{padding:23px 20px}.hero h1{font-size:23px}.hero:after{right:-5%;font-size:110px}.stats{gap:9px}.stat{padding:12px}.stat strong{font-size:17px}.grid3{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.page-title{font-size:22px}.top-actions .pill{padding:8px}.crumb{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-icon">🌱</div><div><b>AgriSmart AI</b><small>INTELLIGENT FARMING</small></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+  <button data-page="crops"><span class="ico">🌾</span>Crop Advisor</button>
+  <button data-page="disease"><span class="ico">🔬</span>Disease Scan</button>
+  <button data-page="weather"><span class="ico">☀️</span>Weather</button>
+  <button data-page="fertilizer"><span class="ico">🧪</span>Soil & Fertilizer</button>
+  <button data-page="market"><span class="ico">🛒</span>Marketplace</button>
+ </nav>
+ <div class="side-bottom">Growing a smarter, more sustainable tomorrow.<br>Prototype v1.0 · Demo data</div>
+</aside>
+<main class="main">
+ <div class="topbar"><div class="crumb">AgriSmart AI <span class="muted">/</span> <span id="crumb">Dashboard</span></div><div class="top-actions"><button class="pill" id="langBtn">తెలుగు / EN</button><div class="avatar">F</div></div></div>
+ <section class="page active" id="dashboard">
+  <div class="hero"><div><div class="eyebrow">SMARTER FARMING STARTS HERE</div><h1 id="heroTitle">Your farm, powered by intelligence.</h1><p id="heroText">Make informed farming decisions with AI-powered crop advice, plant health insights, weather updates and market information — all in one place.</p><button class="btn" onclick="showPage('crops')">Get crop recommendation →</button></div></div>
+  <div class="stats">
+   <div class="stat"><div class="stat-icon">🌱</div><div><small>Smart modules</small><strong>06</strong></div></div>
+   <div class="stat"><div class="stat-icon">🌤️</div><div><small>Sample temperature</small><strong>28°C</strong></div></div>
+   <div class="stat"><div class="stat-icon">💧</div><div><small>Sample humidity</small><strong>68%</strong></div></div>
+   <div class="stat"><div class="stat-icon">🌾</div><div><small>Crop suggestions</small><strong>AI-based</strong></div></div>
+  </div>
+  <div class="section-head"><div><h2>Explore your farming tools</h2><p>Choose a service to get started.</p></div></div>
+  <div class="grid3">
+   <div class="feature" onclick="showPage('crops')"><div class="ficon">🌾</div><div><h3>Crop recommendation</h3><p>Find crops that may suit your soil and climate inputs.</p></div></div>
+   <div class="feature" onclick="showPage('disease')"><div class="ficon">🍃</div><div><h3>Crop disease scan</h3><p>Upload a leaf photo for a guided demo assessment.</p></div></div>
+   <div class="feature" onclick="showPage('weather')"><div class="ficon">🌦️</div><div><h3>Weather updates</h3><p>Review sample weather conditions and alerts.</p></div></div>
+   <div class="feature" onclick="showPage('fertilizer')"><div class="ficon">🧪</div><div><h3>Soil & fertilizer</h3><p>Understand NPK values and get general guidance.</p></div></div>
+   <div class="feature" onclick="showPage('market')"><div class="ficon">🛍️</div><div><h3>Farmer marketplace</h3><p>Explore example produce listings and indicative prices.</p></div></div>
+   <div class="feature" onclick="toggleLanguage()"><div class="ficon">అ</div><div><h3>Telugu support</h3><p>Switch the interface between English and Telugu.</p></div></div>
+  </div>
+  <div class="section-head"><div><h2>Today's field snapshot</h2><p>Illustrative values for the prototype — not live readings.</p></div></div>
+  <div class="weather"><div><small>Sample location · Andhra Pradesh</small><strong>28°C</strong><small>Partly cloudy · Humidity 68%</small></div><div class="sun">🌤️</div></div>
+ </section>
+
+ <section class="page" id="crops">
+  <div class="eyebrow">AI CROP ADVISOR</div><h1 class="page-title">Find a suitable crop</h1><p class="page-desc">Enter your soil and climate measurements. The prototype ranks example crop options using simple rules. Connect a trained ML model for validated predictions.</p>
+  <div class="card form-card"><h3 style="margin:0 0 5px;font-size:15px">Soil & climate details</h3><p class="muted" style="font-size:11px;margin:0 0 17px">Enter values from a recent soil test where possible.</p>
+   <div class="form-grid">
+    <div class="field"><label>Nitrogen (N) · kg/ha</label><input id="n" type="number" value="90" min="0" max="200"></div>
+    <div class="field"><label>Phosphorus (P) · kg/ha</label><input id="p" type="number" value="42" min="0" max="200"></div>
+    <div class="field"><label>Potassium (K) · kg/ha</label><input id="k" type="number" value="43" min="0" max="200"></div>
+    <div class="field"><label>Temperature · °C</label><input id="temp" type="number" value="25" min="-5" max="60"></div>
+    <div class="field"><label>Humidity · %</label><input id="humidity" type="number" value="80" min="0" max="100"></div>
+    <div class="field"><label>Soil pH</label><input id="ph" type="number" value="6.5" min="0" max="14" step=".1"></div>
+    <div class="field"><label>Rainfall · mm</label><input id="rain" type="number" value="200" min="0" max="2000"></div>
+    <div class="field"><label>Soil type</label><select id="soil"><option>Loamy</option><option>Clay</option><option>Sandy</option><option>Black soil</option><option>Red soil</option></select></div>
+   </div>
+   <div class="form-actions"><button class="btn" onclick="recommendCrop()">Analyze my farm</button><button class="btn outline" onclick="resetCrop()">Reset values</button></div>
+   <div class="result" id="cropResult"></div>
+  </div>
+ </section>
+
+ <section class="page" id="disease">
+  <div class="eyebrow">PLANT HEALTH ASSISTANT</div><h1 class="page-title">Crop disease scan</h1><p class="page-desc">Upload a clear leaf photo. This front-end prototype demonstrates the image-upload flow; it does not run a trained disease-classification model yet.</p>
+  <div class="card form-card"><div class="upload"><div style="font-size:35px">🍃</div><b>Upload a crop leaf image</b><p class="muted" style="font-size:11px">Choose a JPG, PNG or WEBP image from your device.</p><input id="leafFile" type="file" accept="image/*"><img id="leafPreview" class="preview" alt="Selected leaf preview"><br><button class="btn" onclick="scanLeaf()">Run demo scan</button></div><div class="result" id="diseaseResult"></div>
+   <div class="notice"><b>Important:</b> A photo-based result can be wrong. Do not apply pesticides based only on this demo. Confirm symptoms with a qualified agricultural officer or local extension service before treatment.</div>
+  </div>
+ </section>
+
+ <section class="page" id="weather">
+  <div class="eyebrow">WEATHER & FIELD ALERTS</div><h1 class="page-title">Weather outlook</h1><p class="page-desc">Sample weather dashboard. Live forecasts require a connected weather API and a selected location.</p>
+  <div class="grid3">
+   <div class="stat"><div class="stat-icon">🌡️</div><div><small>Temperature</small><strong>28°C</strong><small>Sample reading</small></div></div>
+   <div class="stat"><div class="stat-icon">💧</div><div><small>Humidity</small><strong>68%</strong><small>Sample reading</small></div></div>
+   <div class="stat"><div class="stat-icon">🌧️</div><div><small>Rain chance</small><strong>35%</strong><small>Illustrative forecast</small></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3 style="font-size:15px;margin:0 0 14px">7-day planning view</h3><div class="grid3" id="forecast"></div><div class="notice">Prototype notice: These are fictional sample values, not a forecast. Check an official local forecast before irrigation, spraying or harvesting decisions.</div></div>
+ </section>
+
+ <section class="page" id="fertilizer">
+  <div class="eyebrow">SOIL HEALTH</div><h1 class="page-title">Soil & fertilizer guidance</h1><p class="page-desc">Use soil-test values to understand nutrient levels. This tool offers general educational guidance, not a precise fertilizer prescription.</p>
+  <div class="card form-card"><div class="form-grid">
+   <div class="field"><label>Nitrogen (N) · kg/ha</label><input id="fn" type="number" value="90" min="0"></div>
+   <div class="field"><label>Phosphorus (P) · kg/ha</label><input id="fp" type="number" value="42" min="0"></div>
+   <div class="field"><label>Potassium (K) · kg/ha</label><input id="fk" type="number" value="43" min="0"></div>
+   <div class="field"><label>Crop</label><select id="fcrop"><option>Rice</option><option>Maize</option><option>Groundnut</option><option>Cotton</option><option>Chilli</option><option>Other</option></select></div>
+  </div><div class="form-actions"><button class="btn" onclick="fertilizerAdvice()">Get soil guidance</button></div><div class="result" id="fertResult"></div>
+  <div class="notice">Fertilizer needs vary by crop, soil type, growth stage and local recommendations. Follow a laboratory soil-test report and advice from an agricultural extension officer.</div></div>
+ </section>
+
+ <section class="page" id="market">
+  <div class="eyebrow">FARMER CONNECT</div><h1 class="page-title">Smart marketplace</h1><p class="page-desc">Example listings showing how farmers could display produce for buyers. Prices below are illustrative demo data, not current market prices.</p>
+  <div class="grid2"><div class="card"><div class="section-head" style="margin:0 0 8px"><div><h2>Example produce listings</h2><p>Sample farmer listings</p></div><span class="badge">DEMO</span></div>
+   <div class="market-item"><div>🌾 <b>Rice · Grade A</b><small>East Godavari · 20 quintals</small></div><div class="price">₹2,300<small class="muted">/ quintal</small></div></div>
+   <div class="market-item"><div>🌶️ <b>Chilli · Dried</b><small>Guntur · 8 quintals</small></div><div class="price">₹12,000<small class="muted">/ quintal</small></div></div>
+   <div class="market-item"><div>🥜 <b>Groundnut</b><small>Anantapur · 15 quintals</small></div><div class="price">₹5,800<small class="muted">/ quintal</small></div></div>
+   <div class="market-item"><div>🌽 <b>Maize</b><small>West Godavari · 30 quintals</small></div><div class="price">₹2,100<small class="muted">/ quintal</small></div></div>
+  </div><div class="card"><h3 style="font-size:15px;margin:0 0 14px">Add a sample listing</h3><div class="field" style="margin-bottom:12px"><label>Produce</label><input id="produce" placeholder="e.g. Tomato"></div><div class="field" style="margin-bottom:12px"><label>Quantity (quintals)</label><input id="quantity" type="number" min="1" placeholder="e.g. 10"></div><div class="field" style="margin-bottom:12px"><label>Expected price (₹ / quintal)</label><input id="mprice" type="number" min="1" placeholder="e.g. 1800"></div><div class="field" style="margin-bottom:12px"><label>Location</label><input id="location" placeholder="Village / district"></div><button class="btn" onclick="addListing()">Add demo listing</button><div id="newListings"></div></div></div>
+ </section>
+ <footer style="text-align:center;color:#87978c;font-size:10px;padding:28px 0 5px">AgriSmart AI · Hackathon prototype · Demo data only · Not a substitute for expert agricultural advice</footer>
+</main>
+</div>
+<script>
+const pages=['dashboard','crops','disease','weather','fertilizer','market'];
+const labels={dashboard:'Dashboard',crops:'Crop Advisor',disease:'Disease Scan',weather:'Weather',fertilizer:'Soil & Fertilizer',market:'Marketplace'};
+function showPage(id){pages.forEach(p=>document.getElementById(p).classList.toggle('active',p===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=labels[id];window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function val(id){return Number(document.getElementById(id).value)}
+function recommendCrop(){
+ const n=val('n'),p=val('p'),k=val('k'),t=val('temp'),h=val('humidity'),ph=val('ph'),r=val('rain'),soil=document.getElementById('soil').value;
+ if([n,p,k,t,h,ph,r].some(x=>!Number.isFinite(x))||h<0||h>100||ph<0||ph>14){alert('Please enter valid soil and climate values.');return}
+ let scores=[
+  {name:'Rice',score:50+(r>150?18:0)+(h>65?12:0)+(ph>=5.5&&ph<=7?10:0)+(soil==='Clay'?8:0),why:'Often suited to higher water availability and moisture-retentive soils.'},
+  {name:'Maize',score:50+(t>=18&&t<=32?14:0)+(r>=50&&r<=180?12:0)+(ph>=5.5&&ph<=7.5?10:0)+(soil==='Loamy'?8:0),why:'Can suit moderate temperatures and well-drained loamy soils.'},
+  {name:'Groundnut',score:50+(t>=20&&t<=32?14:0)+(r>=50&&r<=120?12:0)+(ph>=5.8&&ph<=7.2?10:0)+(soil==='Sandy'?8:0),why:'Often prefers warm conditions and well-drained soil.'},
+  {name:'Millets',score:55+(r<100?15:0)+(t>=25?10:0)+(soil==='Sandy'?8:0),why:'Some millet varieties can tolerate comparatively lower rainfall.'}
+ ].map(x=>({...x,score:Math.min(96,Math.max(40,x.score))})).sort((a,b)=>b.score-a.score);
+ const box=document.getElementById('cropResult');box.className='result show';box.innerHTML='<h3>🌱 Example crop suggestions</h3>'+scores.slice(0,3).map((x,i)=>`<div style="margin:12px 0"><b>${i+1}. ${x.name}</b> <span class="tag">${x.score}% demo suitability</span><div style="height:7px;background:#d8e8d5;border-radius:10px;margin:7px 0"><div style="height:7px;width:${x.score}%;background:#2b8755;border-radius:10px"></div></div><p style="margin:4px 0">${x.why}</p></div>`).join('')+'<p><b>Input summary:</b> N '+n+', P '+p+', K '+k+', pH '+ph+', '+soil+' soil.</p><p><b>Next step:</b> Verify seed variety, irrigation access, season and local agricultural recommendations before planting.</p><button class="btn" onclick="downloadReport()">Download result</button><p class="hint">Scores are illustrative rule-based demo values, not trained-model predictions or agronomic guarantees.</p>';
+}
+function resetCrop(){[['n',90],['p',42],['k',43],['temp',25],['humidity',80],['ph',6.5],['rain',200]].forEach(([id,v])=>document.getElementById(id).value=v);document.getElementById('cropResult').className='result'}
+function downloadReport(){const text='AgriSmart AI - Demo Crop Recommendation\n'+['n','p','k','temp','humidity','ph','rain'].map(id=>id+': '+document.getElementById(id).value).join('\n')+'\n\nIllustrative rule-based demo only. Verify with local agricultural experts.';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download='AgriSmart-crop-report.txt';a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('leafFile').addEventListener('change',e=>{const f=e.target.files[0],img=document.getElementById('leafPreview');if(!f)return;if(!f.type.startsWith('image/')){alert('Please choose an image file.');return}img.src=URL.createObjectURL(f);img.style.display='block';document.getElementById('diseaseResult').className='result'});
+function scanLeaf(){const f=document.getElementById('leafFile').files[0];if(!f){alert('Please upload a leaf image first.');return}const b=document.getElementById('diseaseResult');b.className='result show';b.innerHTML='<h3>🔎 Image received successfully</h3><p>Your image is ready for analysis. This prototype currently demonstrates the upload and preview workflow only; no disease prediction has been made because a trained image model is not connected.</p><span class="tag">Image upload successful</span><p>For a real diagnosis feature, connect a validated plant-disease image model and test it on local crop varieties and field conditions.</p>'}
+function fertilizerAdvice(){const n=val('fn'),p=val('fp'),k=val('fk'),crop=document.getElementById('fcrop').value;const rows=[['Nitrogen',n],['Phosphorus',p],['Potassium',k]];const result=rows.map(([name,v])=>`<li><b>${name}:</b> ${v} kg/ha recorded. Compare this value with the crop-specific range on your soil-test report.</li>`).join('');const b=document.getElementById('fertResult');b.className='result show';b.innerHTML=`<h3>🧪 Soil input summary · ${crop}</h3><p>Your entered nutrient values:</p><ul style="font-size:12px;line-height:1.9">${result}</ul><p>Use a soil-test-based fertilizer plan for ${crop}. The required quantity depends on soil category, crop variety, season and growth stage.</p>`}
+const forecast=[['Today','☀️','28°','Clear'],['Tue','🌤️','29°','Partly cloudy'],['Wed','🌦️','27°','Possible showers'],['Thu','☁️','26°','Cloudy'],['Fri','🌧️','25°','Rain possible'],['Sat','🌤️','28°','Partly cloudy'],['Sun','☀️','30°','Clear']];
+document.getElementById('forecast').innerHTML=forecast.map(x=>`<div class="stat" style="display:block;text-align:center;padding:13px"><small>${x[0]}</small><div style="font-size:24px;margin:7px">${x[1]}</div><b>${x[2]}</b><small style="display:block;margin-top:4px">${x[3]}</small></div>`).join('');
+function addListing(){const name=document.getElementById('produce').value.trim(),qty=val('quantity'),price=val('mprice'),loc=document.getElementById('location').value.trim();if(!name||qty<=0||price<=0||!loc){alert('Please complete all listing fields.');return}const d=document.createElement('div');d.className='market-item';d.innerHTML=`<div>🌿 <b></b><small></small></div><div class="price"></div>`;d.querySelector('b').textContent=name+' · Your listing';d.querySelector('small').textContent=loc+' · '+qty+' quintals';d.querySelector('.price').textContent='₹'+price+'/quintal';document.getElementById('newListings').appendChild(d);['produce','quantity','mprice','location'].forEach(id=>document.getElementById(id).value='')}
+let telugu=false;function toggleLanguage(){telugu=!telugu;document.getElementById('langBtn').textContent=telugu?'English':'తెలుగు / EN';document.getElementById('heroTitle').textContent=telugu?'మీ వ్యవసాయం, సాంకేతికతతో మరింత మెరుగ్గా.':'Your farm, powered by intelligence.';document.getElementById('heroText').textContent=telugu?'పంటల సలహాలు, మొక్కల ఆరోగ్యం, వాతావరణ సమాచారం మరియు మార్కెట్ వివరాలను ఒకే చోట పొందండి.':'Make informed farming decisions with AI-powered crop advice, plant health insights, weather updates and market information — all in one place.'}
+document.getElementById('langBtn').addEventListener('click',toggleLanguage);
+</script>
+</body></html>
